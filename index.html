@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2B7A">
+<title>Kotak Suara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <div class="brand">
+    <span class="pill">POLITICIAN SIMULATOR</span>
+    <h1>KOTAK SUARA</h1>
+    <p class="sub">Voting anonim untuk setiap Polemik</p>
+  </div>
+
+  <!-- HOME -->
+  <section id="home" class="stack">
+    <div class="panel stack">
+      <h2>Mulai sebagai pemilik room</h2>
+      <button class="primary" id="btnCreate">Buat Room</button>
+    </div>
+    <div class="panel stack">
+      <h2>Gabung ke room teman</h2>
+      <input id="codeIn" maxlength="4" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="KODE" aria-label="Kode room">
+      <button id="btnJoin">Gabung Room</button>
+    </div>
+    <p class="note">Room berjalan langsung di HP pembuat room. Maksimal 6 pemain.</p>
+  </section>
+
+  <!-- ROOM -->
+  <section id="room" class="stack hidden">
+    <div class="panel">
+      <div class="roomhead">
+        <div>
+          <div class="sub">Kode room</div>
+          <div class="code" id="roomCode">----</div>
+          <button class="linkbtn" id="btnQR">Tampilkan QR</button>
+        </div>
+        <div class="meta" style="justify-content:flex-end">
+          <span class="chip hidden" id="netChip">● Online</span>
+          <span class="chip host hidden" id="hostChip">PEMILIK</span>
+          <span class="chip" id="playersChip">Pemain 1/6</span>
+          <span class="chip" id="roundChip">Polemik #1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="qrPanel">
+      <div class="qrbox">
+        <div id="qrSvg"></div>
+        <p class="note">Scan dengan kamera HP untuk gabung ke room <b id="qrCode"></b></p>
+      </div>
+    </div>
+
+    <div class="panel stack" id="votePanel">
+      <p class="status" id="voteHint">Pilih nomor Kebijakan terbaik</p>
+      <div class="grid" id="grid"></div>
+      <p class="status" id="counter">Suara masuk: 0/1</p>
+    </div>
+
+    <div class="panel stack hidden" id="resultPanel">
+      <h2>Hasil Voting</h2>
+      <p class="note hidden" id="adjHint" style="text-align:left">Sesuaikan suara untuk efek kartu: bonus Domain, Wawan (+1), Ricko (−1), dan lainnya. Semua pemain melihat perubahannya.</p>
+      <div class="bars" id="bars"></div>
+      <p class="status big" id="winner"></p>
+      <p class="note" id="mine"></p>
+    </div>
+
+    <div class="stack hidden" id="hostControls">
+      <button class="primary" id="btnReveal">Buka Hasil</button>
+      <button id="btnReset">Reset untuk Polemik Berikutnya</button>
+    </div>
+    <p class="status hidden" id="waitHost">Menunggu pemilik room membuka hasil…</p>
+
+    <button class="danger" id="btnLeave">Keluar Room</button>
+  </section>
+</main>
+<div class="toast hidden" id="toast"></div>
+
+<!-- libraries (do not edit) -->
+<script src="vendor/peerjs.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<!-- app -->
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

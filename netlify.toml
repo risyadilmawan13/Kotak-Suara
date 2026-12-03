@@ -1,0 +1,4 @@
+# Netlify settings for Kotak Suara
+[build]
+  publish = "."                     # the site is the repository root, no build step
+  functions = "netlify/functions"   # where the TURN function lives
