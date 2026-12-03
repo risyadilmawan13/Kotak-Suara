@@ -59,7 +59,6 @@ export function enterRoom({ code, isHost, link }){
 // ctx  = { isHost, onVote(n), onAdjust(index, delta) }
 export function render(view, ctx){
   $('playersChip').textContent = `Pemain ${view.players}/${MAX_PLAYERS}`;
-  $('roundChip').textContent = `Polemik #${view.round}`;
   $('counter').textContent = `Suara masuk: ${view.voted}/${view.players}`;
   $('btnReveal').disabled = view.revealed || view.voted === 0;
   $('waitHost').classList.toggle('hidden', ctx.isHost || view.revealed);
